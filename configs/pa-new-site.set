@@ -1,0 +1,57 @@
+# PA-400 series new site baseline (configure mode). Replace <...>. Commit at the end.
+# Matches the VLAN plan and cabling in the README.
+
+# ---- Management ----
+set deviceconfig system hostname <SITE>-FW01
+set deviceconfig system ip-address <MGT_IP> netmask 255.255.255.0 default-gateway <MGT_GW>
+set deviceconfig system dns-setting servers primary 1.1.1.1 secondary 8.8.8.8
+set deviceconfig system ntp-servers primary-ntp-server ntp-server-address time.google.com
+set deviceconfig system permitted-ip <ADMIN_NET>/24
+
+# ---- Zones ----
+set zone Untrust network layer3 ethernet1/1
+set zone Guest   network layer3 ae1.10
+set zone Trust   network layer3 ae1.11
+set zone Voice   network layer3 ae1.12
+set zone IoT     network layer3 ae1.13
+
+# ---- WAN ----
+set network interface ethernet ethernet1/1 layer3 ip <WAN_IP>/<MASK>
+set network interface ethernet ethernet1/1 layer3 interface-management-profile allow-ping
+set network profiles interface-management-profile allow-ping ping yes
+set network virtual-router default interface ethernet1/1
+set network virtual-router default routing-table ip static-route default destination 0.0.0.0/0 nexthop ip-address <ISP_GW>
+
+# ---- LACP aggregate to the Meraki stack (1/5 + 1/6) ----
+set network interface aggregate-ethernet ae1 layer3 lacp enable yes
+set network interface aggregate-ethernet ae1 layer3 lacp mode active
+set network interface aggregate-ethernet ae1 layer3 lacp fast-failover yes
+set network interface ethernet ethernet1/5 aggregate-group ae1
+set network interface ethernet ethernet1/6 aggregate-group ae1
+
+# ---- VLAN subinterfaces ----
+set network interface aggregate-ethernet ae1 layer3 units ae1.10 tag 10 ip 10.50.10.1/24
+set network interface aggregate-ethernet ae1 layer3 units ae1.11 tag 11 ip 10.50.11.1/24
+set network interface aggregate-ethernet ae1 layer3 units ae1.12 tag 12 ip 10.50.12.1/24
+set network interface aggregate-ethernet ae1 layer3 units ae1.13 tag 13 ip 10.50.13.1/24
+set network virtual-router default interface [ ae1.10 ae1.11 ae1.12 ae1.13 ]
+
+# ---- DHCP (repeat per VLAN) ----
+set network dhcp interface ae1.11 server ip-pool 10.50.11.100-10.50.11.220
+set network dhcp interface ae1.11 server option gateway 10.50.11.1
+set network dhcp interface ae1.11 server option subnet-mask 255.255.255.0
+set network dhcp interface ae1.11 server option dns primary <INTERNAL_DNS_OR_1.1.1.1>
+set network dhcp interface ae1.11 server option lease timeout 480
+set network dhcp interface ae1.10 server ip-pool 10.50.10.100-10.50.10.250
+set network dhcp interface ae1.10 server option gateway 10.50.10.1
+set network dhcp interface ae1.10 server option subnet-mask 255.255.255.0
+set network dhcp interface ae1.10 server option dns primary 1.1.1.1
+
+# ---- Outbound NAT ----
+set rulebase nat rules outbound-pat from [ Trust Guest Voice IoT ] to Untrust source any destination any service any source-translation dynamic-ip-and-port interface-address interface ethernet1/1
+
+# ---- Baseline security policies ----
+set rulebase security rules trust-to-internet from Trust to Untrust source any destination any application any service application-default action allow profile-setting group default
+set rulebase security rules guest-to-internet from Guest to Untrust source any destination any application [ web-browsing ssl dns ] service application-default action allow
+set rulebase security rules guest-block-internal from Guest to [ Trust Voice IoT ] source any destination any application any service any action deny
+set rulebase security rules iot-to-internet from IoT to Untrust source any destination any application any service application-default action allow profile-setting group default

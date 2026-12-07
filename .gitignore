@@ -1,0 +1,10 @@
+running-config*.xml
+*.xml.bak
+*.tgz
+*.pfx
+*.pem
+*.key
+*secret*
+*.log
+.env
+switchports*.csv

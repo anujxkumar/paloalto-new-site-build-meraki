@@ -1,0 +1,16 @@
+# Paste in PAN-OS operational mode; save the output with the change record.
+set cli pager off
+show system info
+show system resources
+show system disk-space
+show system state filter sys.s1.p*.phy        # physical port state
+show interface all
+show lacp aggregate-ethernet all
+show arp all
+show routing route
+show vpn ike-sa
+show vpn ipsec-sa
+show session info
+show counter global filter severity drop delta yes
+show system ztp status
+show jobs all
