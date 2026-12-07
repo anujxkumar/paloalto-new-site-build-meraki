@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Export all switch ports in a Meraki network (name, enabled, type, VLAN, allowed VLANs, LACP/aggregate, PoE)
+  Export all switch ports in a Meraki network (name, enabled, type, VLAN, allowed VLANs, link negotiation, PoE)
   to CSV using the Meraki Dashboard API v1. Use it for the handover cabling/port table.
 
 .NOTES
@@ -38,7 +38,7 @@ $rows = foreach ($sw in $switches) {
             VoiceVlan    = $p.voiceVlan
             AllowedVlans = $p.allowedVlans
             PoE          = $p.poeEnabled
-            Aggregate    = $p.linkNegotiation
+            LinkNegotiation = $p.linkNegotiation
             Tags         = ($p.tags -join ';')
         }
     }
