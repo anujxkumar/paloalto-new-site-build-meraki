@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   Export all switch ports in a Meraki network (name, enabled, type, VLAN, allowed VLANs, link negotiation, PoE)
-  to CSV using the Meraki Dashboard API v1. Use it for the handover cabling/port table.
+  to CSV using the Meraki Dashboard API v1. Use it for the as-built cabling/port table.
 
 .NOTES
   API key: Organization → Settings → enable API access; then My profile → API keys.
