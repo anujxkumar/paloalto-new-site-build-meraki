@@ -31,4 +31,4 @@ Use **Switching → Port profiles** (or tags) so every AP port is configured ide
 ## 6. Verify
 - **Switching → Switches:** both members online, no port errors on the aggregate.
 - **Wireless → Access points:** all online; connect a client to each SSID and confirm it gets the right subnet (10.50.10.x guest, 10.50.11.x corp…).
-- Export the port configuration with [`Export-MerakiSwitchPorts.ps1`](../scripts/Export-MerakiSwitchPorts.ps1) for the handover cabling table.
+- Export the port configuration with [`Export-MerakiSwitchPorts.ps1`](../scripts/Export-MerakiSwitchPorts.ps1) for the as-built cabling table.
