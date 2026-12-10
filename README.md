@@ -3,6 +3,13 @@
 > **Use this when:** bringing a stored or new Palo Alto online for a new site, connecting it to an existing HQ over IPsec, and cabling a Meraki switch stack and APs behind it.
 > **Platforms:** PAN-OS 10.2–11.x / 12.x, PA-440, Meraki MS210 stack, Meraki MR  ·  **Effort:** 1–2 days  ·  **Risk:** Medium
 
+> [!NOTE]
+> **In plain words:** A step-by-step build of a new office network: bring the Palo Alto firewall online, connect it securely to head office, then set up the Meraki switches and Wi-Fi behind it, without disturbing the sites that already work.
+>
+> **Who it helps:** Engineers opening a new site.  
+> **What you end up with:** A new site online and connected to head office, with wired and wireless working.  
+> **Real-world size:** 1–2 days.
+
 **At a glance**
 
 ```mermaid
