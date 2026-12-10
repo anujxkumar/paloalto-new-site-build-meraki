@@ -3,6 +3,17 @@
 > **Use this when:** bringing a stored or new Palo Alto online for a new site, connecting it to an existing HQ over IPsec, and cabling a Meraki switch stack and APs behind it.
 > **Platforms:** PAN-OS 10.2–11.x / 12.x, PA-440, Meraki MS210 stack, Meraki MR  ·  **Effort:** 1–2 days  ·  **Risk:** Medium
 
+**At a glance**
+
+```mermaid
+flowchart LR
+  ISP["ISP circuit"] --> PA["Palo Alto<br/>firewall"]
+  PA --> MS["Meraki switches<br/>VLANs"]
+  MS --> MR["Meraki APs"]
+  MS --> D["Wired devices"]
+  PA <-- "S2S VPN" --> HQ["Other sites"]
+```
+
 ## Contents
 - [Repository contents](#repository-contents)
 - [1. Overview & scope](#1-overview--scope)
