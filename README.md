@@ -173,6 +173,15 @@ Meraki dashboard steps (stack, LACP, port profiles, AP claim, SSID→VLAN) are i
 
 ---
 
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **Palo Alto PA-400 firmware recovery / maintenance mode**: Recovery steps.
+- **Palo Alto zero touch provisioning (ZTP) for a new site**: ZTP onboarding.
+- **Meraki switch stack not coming online behind a Palo Alto firewall**: Uplink, VLAN and DHCP checks.
+- **Palo Alto aggregate Ethernet and subinterfaces for VLANs**: Interface design.
+
 ## References
 **Palo Alto Networks (PAN-OS)**
 - [Perform the initial setup and configuration](https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/getting-started/integrate-the-firewall-into-your-management-network/perform-initial-configuration)
